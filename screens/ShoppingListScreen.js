@@ -116,7 +116,7 @@ export default function ShoppingListScreen({ route, navigation }) {
   const renderItem = ({ item }) => {
     const isExpanded = expandedItems.has(item.id);
     const breakdown = item.recipe_breakdown || [];
-    const hasBreakdown = breakdown.length > 0;
+    const hasBreakdown = breakdown.length > 0 && !item.is_manual;
 
     return (
       <TouchableOpacity
